@@ -10,6 +10,7 @@ interface Props {
 
 const ExpenseTable = ({ expenses }: Props) => {
   // const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
 
   return (
     <table className="table table-hover align-middle mb-3">
@@ -34,7 +35,7 @@ const ExpenseTable = ({ expenses }: Props) => {
       <tfoot>
         <tr>
           <th>Total</th>
-          {/* <th className="text-end">{total.toFixed(2)}</th> */}
+          <th className="text-end">{total.toFixed(2)}</th>
           <th></th>
         </tr>
       </tfoot>

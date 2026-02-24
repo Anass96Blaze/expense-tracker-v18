@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 
 const schema = z.object({
-  description: z.string().min(3),
+  description: z.string().min(3, "At least 3 words"),
   amount: z.number().min(1),
   category: z.string().min(1, "Category is required"),
 });
