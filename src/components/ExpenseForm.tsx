@@ -2,7 +2,9 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-
+interface Props {
+  onAddExpense: (expense: FormData) => void;
+}
 const schema = z.object({
   description: z.string().min(3, "At least 3 words"),
   amount: z.number().min(1),
@@ -13,15 +15,18 @@ type FormData = z.infer<typeof schema>;
 
 const categories = ["Food", "Transport", "Bills", "Shopping"];
 
-const ExpenseForm = () => {
+const ExpenseForm = ({onAddExpense} : Props) => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors }, 
+    reset
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
   const onSubmit = (data: FormData) => {
     console.log(data);
+    onAddExpense(data);
+    reset(); 
   };
 
   return (

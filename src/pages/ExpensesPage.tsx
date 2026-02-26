@@ -9,11 +9,15 @@ interface Expense {
 }
 
 const ExpensesPage = () => {
-  const [expenses] = useState<Expense[]>([
+  const [expenses, setExpenses] = useState<Expense[]>([
     { description: "Pizza", amount: 20, category: "Food" },
     { description: "DANONE", amount: 3, category: "Food" },
     { description: "Joly Thon", amount: 16, category: "Food" },
   ]);
+
+  const hadndleAddExpense = (expense: Expense) => {
+    setExpenses((prev) => [expense, ...prev]);
+  }
   return (
     <>
       <div className="container py-4">
@@ -29,7 +33,7 @@ const ExpensesPage = () => {
         <div className="card shadow-sm mb-4">
           <div className="card-body">
             <h5 className="card-title mb-3">Add New Expense</h5>
-            <ExpenseForm />
+            <ExpenseForm onAddExpense={hadndleAddExpense}/>
           </div>
         </div>
 
