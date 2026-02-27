@@ -26,7 +26,7 @@ const ExpenseForm = ({onAddExpense} : Props) => {
   const onSubmit = (data: FormData) => {
     console.log(data);
     onAddExpense(data);
-    reset(); 
+    reset();
   };
 
   return (

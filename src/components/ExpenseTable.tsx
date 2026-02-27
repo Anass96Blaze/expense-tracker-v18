@@ -1,4 +1,5 @@
 interface Expense {
+  id: string;
   description: string;
   amount: number;
   category: string;
@@ -6,10 +7,10 @@ interface Expense {
 
 interface Props {
   expenses: Expense[];
+  onDeleteExpense: (id: string) => void;
 }
 
-const ExpenseTable = ({ expenses }: Props) => {
-  // const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+const ExpenseTable = ({ expenses, onDeleteExpense }: Props) => {
   const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
 
   return (
@@ -19,23 +20,42 @@ const ExpenseTable = ({ expenses }: Props) => {
           <th>Description</th>
           <th className="text-end">Amount</th>
           <th>Category</th>
+          <th className="text-end">Action</th>
         </tr>
       </thead>
 
       <tbody>
-        {expenses.map((expense, index) => (
-          <tr key={`${expense.description}-${expense.category}-${index}`}>
-            <td>{expense.description}</td>
-            <td className="text-end">{expense.amount.toFixed(2)}</td>
-            <td>{expense.category}</td>
+        {expenses.length === 0 ? (
+          <tr>
+            <td colSpan={4} className="text-center text-muted py-4">
+              No expenses yet. Add your first expense.
+            </td>
           </tr>
-        ))}
+        ) : (
+          expenses.map((expense) => (
+            <tr key={expense.id}>
+              <td>{expense.description}</td>
+              <td className="text-end">{expense.amount.toFixed(2)}</td>
+              <td>{expense.category}</td>
+              <td className="text-end">
+                <button
+                  type="button"
+                  className="btn btn-sm btn-outline-danger"
+                  onClick={() => onDeleteExpense(expense.id)}
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          ))
+        )}
       </tbody>
 
       <tfoot>
         <tr>
           <th>Total</th>
           <th className="text-end">{total.toFixed(2)}</th>
+          <th></th>
           <th></th>
         </tr>
       </tfoot>
