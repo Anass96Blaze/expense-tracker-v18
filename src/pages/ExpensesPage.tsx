@@ -13,29 +13,31 @@ interface Expense {
 type NewExpense = Omit<Expense, "id">;
 
 const ExpensesPage = () => {
-  // const [expenses, setExpenses] = useState<Expense[]>([
-  //   {
-  //     id: crypto.randomUUID(),
-  //     description: "Pizza",
-  //     amount: 20,
-  //     category: "Food",
-  //   },
-  //   {
-  //     id: crypto.randomUUID(),
-  //     description: "DANONE",
-  //     amount: 3,
-  //     category: "Food",
-  //   },
-  //   {
-  //     id: crypto.randomUUID(),
-  //     description: "Joly Thon",
-  //     amount: 16,
-  //     category: "Food",
-  //   },
-  // ]);
+  const [expenses, setExpenses] = useState<Expense[]>([
+    {
+      id: crypto.randomUUID(),
+      description: "Pizza",
+      amount: 20,
+      category: "Food",
+    },
+    {
+      id: crypto.randomUUID(),
+      description: "DANONE",
+      amount: 3,
+      category: "Food",
+    },
+    {
+      id: crypto.randomUUID(),
+      description: "Joly Thon",
+      amount: 16,
+      category: "Food",
+    },
+  ]);
 
-  const [expenses, setExpenses] = useState<Expense[]>([]);
-  const [filter, setFilter] = useState<Expense[]>([]);
+  // const [expenses, setExpenses] = useState<Expense[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<string>("All Categories");
+
+  const expensesFiltred = selectedCategory === "All Categories" ? expenses : expenses.filter(expense => expense.category === selectedCategory);
 
   const hadndleAddExpense = (expense: NewExpense) => {
     setExpenses((prev) => [{ id: crypto.randomUUID(), ...expense }, ...prev]);
@@ -45,9 +47,9 @@ const ExpensesPage = () => {
     setExpenses((prev) => prev.filter((expense) => expense.id !== id));
   };
 
-  const handleExpenseFilter = (category: string) => {
-    // console.log(`Selected value: ${category}`);
-  }
+  // const handleExpenseFilter = (category: string) => {
+  //   // console.log(`Selected value: ${category}`);
+  // }
 
   return (
     <>
@@ -73,13 +75,13 @@ const ExpensesPage = () => {
           <div className="card-body">
             <div className="d-flex justify-content-between align-items-center mb-3">
               <h5 className="card-title mb-0">Expenses History</h5>
-              <ExpenseFilter onSelectCategory={handleExpenseFilter} />
+              <ExpenseFilter onSelectCategory={setSelectedCategory} />
 
             </div>
 
             <div className="table-responsive">
               <ExpenseTable
-                expenses={expenses}
+                expenses={expensesFiltred}
                 onDeleteExpense={handleDeleteExpense}
               />
             </div>
